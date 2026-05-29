@@ -1,0 +1,253 @@
+{
+  "info": {
+    "name": "Personas API - Tecsup",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Obtener todas las personas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/personas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas"]
+        }
+      }
+    },
+    {
+      "name": "GET - Obtener persona por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/personas/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "1"]
+        }
+      }
+    },
+    {
+      "name": "GET - Obtener persona con ID inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/personas/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "999"]
+        }
+      }
+    },
+    {
+      "name": "GET - Obtener persona con ID 0 (error validacion)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/personas/0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "0"]
+        }
+      }
+    },
+    {
+      "name": "POST - Registrar persona (datos completos)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"apellido\": \"Garcia\",\n  \"dni\": \"12345678\",\n  \"email\": \"ana.garcia@gmail.com\",\n  \"telefono\": \"987654321\",\n  \"direccion\": \"Av. Arequipa 123, Lima\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas"]
+        }
+      }
+    },
+    {
+      "name": "POST - Registrar persona (sin telefono ni direccion)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Carlos\",\n  \"apellido\": \"Ramirez\",\n  \"dni\": \"87654321\",\n  \"email\": \"carlos.ramirez@gmail.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas"]
+        }
+      }
+    },
+    {
+      "name": "POST - Registrar persona (sin nombre - error validacion)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\",\n  \"apellido\": \"Garcia\",\n  \"dni\": \"11111111\",\n  \"email\": \"test@gmail.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas"]
+        }
+      }
+    },
+    {
+      "name": "POST - Registrar persona (sin DNI - error validacion)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"apellido\": \"Garcia\",\n  \"dni\": \"\",\n  \"email\": \"ana2@gmail.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas"]
+        }
+      }
+    },
+    {
+      "name": "POST - Registrar persona (DNI duplicado - error BD)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Luis\",\n  \"apellido\": \"Torres\",\n  \"dni\": \"12345678\",\n  \"email\": \"luis.torres@gmail.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Actualizar persona",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana Maria\",\n  \"apellido\": \"Garcia Lopez\",\n  \"dni\": \"12345678\",\n  \"email\": \"ana.garcia.updated@gmail.com\",\n  \"telefono\": \"999888777\",\n  \"direccion\": \"Jr. Huancayo 456, Lima\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "1"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Actualizar persona (sin apellido - error validacion)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"apellido\": \"\",\n  \"dni\": \"12345678\",\n  \"email\": \"ana@gmail.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/personas/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "1"]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Eliminar persona por ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/personas/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "1"]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Eliminar persona con ID 0 (error validacion)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/api/personas/0",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "personas", "0"]
+        }
+      }
+    }
+  ]
+}
